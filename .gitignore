@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Model files (can be regenerated)
+data/trained_model.pkl
+*.pkl
+*.pickle
+
+# NLTK data
+nltk_data/
+
+# Large training datasets - DO NOT COMMIT
+training.1600000.processed.noemoticon.csv
+testdata.manual.2009.06.14.csv
+sentiment140.zip
+
+# Exclude all CSV files except sample data
+*.csv
+!data/sample_tweets.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Environment variables
+.env

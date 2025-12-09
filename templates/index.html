@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered sentiment analysis tool for social media text using NLP and machine learning">
+    <title>Sentiment Analysis Tool - AI-Powered Text Analysis</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>✨ Sentiment Analysis Tool</h1>
+            <p>AI-Powered Text Sentiment Analysis using NLP & Machine Learning</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="card">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="single">Single Text Analysis</button>
+                <button class="tab" data-tab="batch">Batch Analysis</button>
+            </div>
+
+            <!-- Single Text Analysis Tab -->
+            <div class="tab-content active" id="single-tab">
+                <form id="single-form">
+                    <div class="form-group">
+                        <label class="form-label" for="text-input">Enter text to analyze:</label>
+                        <textarea 
+                            class="form-textarea" 
+                            id="text-input" 
+                            placeholder="Type or paste your text here... (e.g., 'This product is amazing! I love it!')"
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span>🔍 Analyze Sentiment</span>
+                    </button>
+                </form>
+
+                <!-- Single Result -->
+                <div id="single-result" class="hidden"></div>
+            </div>
+
+            <!-- Batch Analysis Tab -->
+            <div class="tab-content" id="batch-tab">
+                <div class="form-group">
+                    <label class="form-label">Upload CSV or TXT file:</label>
+                    <div class="file-upload" id="file-upload">
+                        <div class="file-upload-icon">📁</div>
+                        <p><strong>Click to upload</strong> or drag and drop</p>
+                        <p class="text-muted">CSV or TXT files (max 16MB)</p>
+                        <input type="file" id="file-input" accept=".csv,.txt">
+                    </div>
+                    <div id="file-name" class="mt-2 text-center"></div>
+                </div>
+
+                <button id="batch-analyze-btn" class="btn btn-primary" disabled>
+                    <span>📊 Analyze Batch</span>
+                </button>
+
+                <!-- Batch Results -->
+                <div id="batch-result" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p class="loading-text">Analyzing sentiment...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
